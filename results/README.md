@@ -23,7 +23,7 @@ validation category scores of the final models.
 
 ## Thesis figures
 
-Eight graphs are not included because they do not show the logged data of the reported run: the mIoU graphs for
+Eight graphs from the thesis are not included here because they do not show the logged data of the reported run: the mIoU graphs for
 EfficientNet-b0, EfficientNet-b1 and MobileNetV3 in stage 1, both MobileNetV3 graphs in stage 4, both
 comparison graphs in stage 4 and the mIoU comparison in stage 5. `figures/validation_miou.png` shows the
 logged validation mIoU for all of them.

@@ -18,3 +18,6 @@ The code in `original/` is the 2021 research code. It contains modified copies o
 |---|---|---|
 | `original/MobileNetV2.py` | [MobileNet-V2-Pytorch](https://github.com/ericsun99/MobileNet-V2-Pytorch), ericsun99 | [BSD 2-Clause](licenses/MobileNet-V2-Pytorch-BSD-2-Clause.txt) |
 | `original/flops_counter.py` | [flops-counter.pytorch](https://github.com/sovrasov/flops-counter.pytorch), Vladislav Sovrasov | [MIT](licenses/flops-counter.pytorch-MIT.txt) |
+
+The thesis in `thesis/` is by Akhil Joe. Figures in it that are credited to other authors, including Cityscapes
+images, remain under the terms of their owners.

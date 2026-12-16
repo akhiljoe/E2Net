@@ -2,7 +2,7 @@
 
 E2Net is a small encoder-decoder network for real-time semantic segmentation of street scenes. It was developed
 for the master's thesis *E2Net: Efficient Encoder Network for Real Time Semantic Image Segmentation in Autonomous
-Driving* (Akhil Joe, 2021).
+Driving* (Akhil Joe, 2021). Read the [full thesis (PDF)](thesis/E2Net_Thesis_Akhil_Joe_2021.pdf).
 
 The research was done in 2021. The code in `src/` was rebuilt in 2026 from the original code, which is kept in
 [`original/`](original). The rebuilt model loads the 2021 weights and matches the original outputs to within 2e-5.
