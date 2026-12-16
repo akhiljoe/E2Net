@@ -1,0 +1,11 @@
+# Original run: mobilenetv3_small version 18-3
+name: stage4_coarse_mobilenetv3
+model:
+  backbone: mobilenetv3_small
+  initial_block: enet
+  activation: relu
+  dropout: 0.25
+  pretrained: false
+phases:
+  - {epochs: 25, lr: 5.0e-4, labels: coarse, restart_every: 10}
+  - {epochs: 225, lr: 1.0e-4}

@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Data, weights and training output
+/data/
+/checkpoints/
+/runs/
+*.pth
+events.out.tfevents.*

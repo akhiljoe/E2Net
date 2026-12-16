@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e2net"
+description = "Efficient encoder network for real-time semantic segmentation in autonomous driving"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["torch>=2.4", "numpy>=1.26", "pillow>=10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-PyYAML", "matplotlib>=3.8"]
+
+[tool.setuptools.dynamic]
+version = { attr = "e2net.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["original"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+files = ["src"]
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["e2net"]

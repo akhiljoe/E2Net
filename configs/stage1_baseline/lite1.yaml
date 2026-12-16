@@ -1,0 +1,10 @@
+# Original run: efficientnet_lite1 version 2
+name: stage1_baseline_lite1
+model:
+  backbone: efficientnet_lite1
+  initial_block: strided
+  activation: relu
+  dropout: 0.0
+  pretrained: false
+phases:
+  - {epochs: 50, lr: 1.0e-7, optimizer: sgd, weight_decay: 5.0e-4, schedule: poly}

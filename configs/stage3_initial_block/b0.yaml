@@ -1,0 +1,11 @@
+# Original run: efficientnet_b0 version 5
+name: stage3_initial_block_b0
+model:
+  backbone: efficientnet_b0
+  initial_block: enet
+  activation: relu
+  dropout: 0.0
+  pretrained: true
+phases:
+  # The learning rate is inferred from the surviving notebook.
+  - {epochs: 50, lr: 5.0e-4}

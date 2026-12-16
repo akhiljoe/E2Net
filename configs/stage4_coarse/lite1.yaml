@@ -1,0 +1,11 @@
+# Original run: efficientnet_lite1 version 18
+name: stage4_coarse_lite1
+model:
+  backbone: efficientnet_lite1
+  initial_block: enet
+  activation: relu
+  dropout: 0.25
+  pretrained: false
+phases:
+  - {epochs: 15, lr: 1.0e-4, labels: coarse, restart_every: 10}
+  - {epochs: 235, lr: 5.0e-5}

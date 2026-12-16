@@ -1,0 +1,10 @@
+# Original run: mobilenetv3_small version 15
+name: stage5_tuned_mobilenetv3
+model:
+  backbone: mobilenetv3_small
+  initial_block: enet
+  activation: relu
+  dropout: 0.25
+  pretrained: false
+phases:
+  - {epochs: 146, lr: 5.0e-4}

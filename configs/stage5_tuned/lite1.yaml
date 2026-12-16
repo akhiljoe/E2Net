@@ -1,0 +1,10 @@
+# Original run: efficientnet_lite1 version 15
+name: stage5_tuned_lite1
+model:
+  backbone: efficientnet_lite1
+  initial_block: enet
+  activation: relu
+  dropout: 0.25
+  pretrained: false
+phases:
+  - {epochs: 142, lr: 5.0e-4}
