@@ -75,14 +75,11 @@ runs. The thesis speeds were not reproduced, and their hardware is not recorded.
 initial block in the code. In the code, the backbone reads the input image directly, and the pyramid also has a
 global average pooling branch.*
 
-<details>
-<summary><b>Detailed diagram with the size of every step</b></summary>
+### Layer by layer
 
-![Detailed E2Net architecture](results/figures/architecture.png)
+![Detailed E2Net architecture with the output size of every step](results/figures/architecture.png)
 
-Sizes are channels × height × width for EfficientNet-b0 and a 512×1024 image.
-
-</details>
+Sizes are for EfficientNet-b0 and a 512×1024 image.
 
 - **Initial block:** a convolution and a max pooling run in parallel, as in ENet. It keeps fine detail at 1/4 of the
   image size for the decoder.
