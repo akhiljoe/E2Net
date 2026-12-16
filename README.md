@@ -69,35 +69,20 @@ runs. The thesis speeds were not reproduced, and their hardware is not recorded.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    image[Image] --> initial[Initial block<br>stride 4, 24 channels]
-    image --> backbone[Backbone<br>stride 32]
-    backbone --> aspp[ASPP<br>rates 1, 3, 6, 9]
-    backbone --> pool[Global average pooling]
-    backbone --> concat1((concat))
-    aspp --> concat1
-    pool --> concat1
-    concat1 --> reduce[Separable conv<br>96 channels]
-    reduce --> up1[Upsample to stride 4]
-    up1 --> concat2((concat))
-    initial --> concat2
-    concat2 --> decoder[2 separable convs<br>and classifier]
-    decoder --> up2[Upsample 4×]
-    up2 --> output[19-class map]
-```
+![E2Net architecture, with the output size of every step](results/figures/architecture.png)
 
-The initial block follows ENet. It runs a convolution and a max pooling in parallel:
+Sizes are channels × height × width for EfficientNet-b0 and a 512×1024 image.
 
-```mermaid
-flowchart LR
-    input[Image] --> conv[3×3 conv, stride 2<br>13 channels]
-    input --> pool[3×3 max pooling, stride 2<br>3 channels]
-    conv --> join((concat))
-    pool --> join
-    join --> norm[Batch norm and ReLU]
-    norm --> out[3×3 conv, stride 2<br>24 channels]
-```
+- **Initial block:** a convolution and a max pooling run in parallel, as in ENet. It keeps fine detail at 1/4 of the
+  image size for the decoder.
+- **Backbone:** extracts features at 1/32 of the image size. EfficientNet-b1 has the same layout with more blocks.
+  MobileNetV3-Small outputs 96 channels instead of 1280.
+- **ASPP:** looks at the features with four dilation rates and a global average, then reduces everything to
+  96 channels.
+- **Decoder:** upsamples the result, joins it with the initial block and predicts 19 class scores for each pixel.
+
+Stages 1 and 2 use two strided convolutions instead of the initial block. Stage 2 also replaces batch norm and ReLU
+in the decoder and the global pooling branch with ELU.
 
 ## Installation
 
@@ -136,9 +121,10 @@ python scripts/evaluate.py --config configs/stage5_tuned/b0.yaml --weights runs/
 # Segment your own images
 python scripts/predict.py street.png --config configs/stage5_tuned/b0.yaml --weights runs/b0/best.pth --output predictions
 
-# Measure speed, redraw the curves, run the tests
+# Measure speed, redraw the figures, run the tests
 python scripts/benchmark.py
 python scripts/plot_results.py
+python scripts/plot_architecture.py
 pytest
 ```
 
