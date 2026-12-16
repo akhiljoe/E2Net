@@ -113,9 +113,22 @@ cityscapes/
 └── gtCoarse/{train,val}/<city>/*_gtCoarse_labelIds.png
 ```
 
-## Usage
+## Trained weights
 
-The trained weights are not in this repository.
+The weights from 2021 are in the [v1.0.0 release](https://github.com/akhiljoe/E2Net/releases/tag/v1.0.0). Put them in
+`checkpoints/`. They are the stage 5 models in the results table.
+
+| File | Config | Epoch |
+|---|---|---|
+| `e2net_b0.pth` | `configs/stage5_tuned/b0.yaml` | 191 |
+| `e2net_b1.pth` | `configs/stage5_tuned/b1.yaml` | 135 |
+| `e2net_lite0.pth` | `configs/stage5_tuned/lite0.yaml` | 249 |
+| `e2net_lite1.pth` | `configs/stage5_tuned/lite1.yaml` | 119 |
+| `e2net_mobilenetv3.pth` | `configs/stage5_tuned/mobilenetv3.yaml` | 131 |
+
+They were trained on Cityscapes and are for non-commercial use only.
+
+## Usage
 
 ```bash
 # Train, and continue an interrupted run
@@ -123,11 +136,11 @@ python scripts/train.py --config configs/stage5_tuned/b0.yaml --data cityscapes 
 python scripts/train.py --config configs/stage5_tuned/b0.yaml --data cityscapes --output runs/b0 --resume runs/b0/last.pth
 
 # Evaluate on the thesis centre crop, or on the full image
-python scripts/evaluate.py --config configs/stage5_tuned/b0.yaml --weights runs/b0/best.pth --data cityscapes
-python scripts/evaluate.py --config configs/stage5_tuned/b0.yaml --weights runs/b0/best.pth --data cityscapes --view full
+python scripts/evaluate.py --config configs/stage5_tuned/b0.yaml --weights checkpoints/e2net_b0.pth --data cityscapes
+python scripts/evaluate.py --config configs/stage5_tuned/b0.yaml --weights checkpoints/e2net_b0.pth --data cityscapes --view full
 
 # Segment your own images
-python scripts/predict.py street.png --config configs/stage5_tuned/b0.yaml --weights runs/b0/best.pth --output predictions
+python scripts/predict.py street.png --config configs/stage5_tuned/b0.yaml --weights checkpoints/e2net_b0.pth --output predictions
 
 # Measure speed, redraw the figures, run the tests
 python scripts/benchmark.py
